@@ -36,9 +36,9 @@ def test_includes_title_and_authors():
     assert "**Authors:** Eric Weinstein" in md
 
 
-def test_pdf_link_is_root_relative_with_two_levels_up():
+def test_never_links_source_pdf():
     md = render_review_markdown(_review(), _MODELS)
-    assert "(../../papers/pdfs/geometric-unity.pdf)" in md
+    assert "papers/pdfs" not in md
 
 
 def test_includes_draft_date_when_present():

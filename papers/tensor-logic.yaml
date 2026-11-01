@@ -1,0 +1,14 @@
+title: "Tensor Logic: The Language of AI"
+authors: ["Pedro Domingos"]
+draft_date: "2025-10-16"
+pdf: "papers/pdfs/tensor-logic.pdf"
+source_url: "https://arxiv.org/abs/2510.12269"
+# Computer-science paper; its checkable content is algebraic identities
+# (kernels, einsum, embedding-space reasoning), not particle physics.
+review_pipeline: proof_algebra
+numerical_evidence: true
+hypotheses:
+  - "Section 4.3 implements a polynomial kernel as K[i,i'] = (X[i,j] X[i',j])^n. For n = 2 and two features, (x1*y1 + x2*y2)^2 must equal x1^2*y1^2 + 2*x1*x2*y1*y2 + x2^2*y2^2, i.e. the explicit inner product of feature maps (x1^2, sqrt(2)*x1*x2, x2^2) and (y1^2, sqrt(2)*y1*y2, y2^2)."
+  - "Section 4.3 implements a Gaussian kernel as K[i,i'] = exp(-(X[i,j] - X[i',j])^2 / Var). For one feature, exp(-(x - y)^2 / V) must equal exp(-x^2/V) * exp(-y^2/V) * exp(2*x*y/V)."
+  - "Section 5 claims the sigmoid sigma(s,T) = 1/(1 + exp(-s/T)) at T -> 0 turns the Gram matrix into the identity, so orthogonal off-diagonal entries (s = 0) must map to 0. But at s = 0 for every T > 0: 1/(1 + exp(-0/T)) = 1/2, not 0."
+  - "Section 5 retrieval error for random unit vectors u and v in d dimensions: u.v is a sum of d terms u_i*v_i, each squared term has expectation (1/d)*(1/d), so the expected square of u.v is d*(1/d)*(1/d) = 1/d."

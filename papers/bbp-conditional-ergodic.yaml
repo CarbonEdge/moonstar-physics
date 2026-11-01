@@ -1,0 +1,14 @@
+title: "On a Conditional Ergodic Framework for the Base-16 Normality of BBP-Type Constants"
+authors: ["Yusuf Kaka", "Gemini"]
+draft_date: null
+pdf: "papers/pdfs/bbp-conditional-ergodic.pdf"
+source_url: null
+# Number-theory / ergodic-theory paper, not particle physics: route through
+# the symbolic-algebra proof pipeline, as for navier-stokes.
+review_pipeline: proof_algebra
+numerical_evidence: false
+hypotheses:
+  - "Lemma 3.1 model increment for g(n) = c/n with constant c: c/n - c/(n+1) = c/(n*(n+1))."
+  - "The BBP summand 4/(8k+1) - 2/(8k+4) - 1/(8k+5) - 1/(8k+6) = (120*k^2 + 151*k + 47)/((2*k+1)*(4*k+3)*(8*k+1)*(8*k+5)), a rational function with numerator degree 2 and denominator degree 4, hence O(k^(-2)) rather than the paper's stated O(1/k). Leading 1/k coefficients: 4/8 - 2/8 - 1/8 - 1/8 = 0."
+  - "The BBP formula quoted in Section 1 is pi = sum over k>=0 of 16^(-k) * [4/(8k+1) - 2/(8k+4) - 1/(8k+5) - 1/(8k+6)]. Its k=0 term is 4 - 2/4 - 1/5 - 1/6, which must equal 47/15, and the partial sum through k=10 must agree with pi to within 16^(-10)."
+  - "Definition 2.1 and Lemma 3.1 use the transfer operator (L f)(x) = (1/16) * sum over the 16 preimages y of x under T(x) = {16x} of f(y). Applied to the constant function f = 1 this must give (1/16)*16 = 1, i.e. L preserves Lebesgue measure, consistent with the claimed Lasota-Yorke contraction constant 1/16 equalling 1/|T'| with |T'| = 16."

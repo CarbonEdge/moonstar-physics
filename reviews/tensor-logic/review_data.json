@@ -1,0 +1,148 @@
+{
+  "slug": "tensor-logic",
+  "title": "Tensor Logic: The Language of AI",
+  "authors": [
+    "Pedro Domingos"
+  ],
+  "draft_date": "2025-10-16",
+  "pdf_path": "papers/pdfs/tensor-logic.pdf",
+  "source_url": "https://arxiv.org/abs/2510.12269",
+  "summary": "The paper \"Tensor Logic: The Language of AI\" proposes a unified framework that bridges neural and symbolic artificial intelligence by showing that logical rules and Einstein summation are fundamentally the same operation. At its core, tensor logic defines a program as a set of tensor equations, where each equation computes a tensor on the left-hand side from a series of tensor joins and projections, optionally followed by an elementwise nonlinearity. A key insight is that a relation is simply a compact representation of a sparse Boolean tensor, so Datalog rules correspond to einsums over Boolean tensors with a Heaviside step function. This means classical database operations like projection and join have direct tensor analogues, and symbolic reasoning becomes a special case of tensor computation. Inference in tensor logic generalizes forward and backward chaining—linear execution for forward reasoning and query-driven evaluation for backward—and queries that do not match any equation default to zero.\n\nBeyond unification, tensor logic is remarkably expressive and computationally rich. Automatic differentiation of a tensor logic program yields another tensor logic program, so gradients of a loss with respect to any tensor can be expressed as tensor equations, enabling backpropagation through varying architectural structures across examples. The framework can implement a wide array of AI models from a small number of equations: neural networks (CNNs, RNNs, GNNs, transformers), kernel machines, probabilistic graphical models with belief propagation and sampling, and symbolic AI since Datalog is a subset. In learning settings, tensor decomposition effectively generalizes predicate invention—for instance, a learned Tucker decomposition can be thresholded into Boolean invented predicates. To achieve scalable approximate reasoning, the paper introduces embeddings of sets as superpositions of random unit vectors, where approximate set membership is determined by dot-product thresholding (analogous to a Bloom filter). Binary relations are embedded as tensor products of their argument embeddings, so querying a relation reduces to tensor contractions with approximately correct results. Datalog rules can be directly embedded, allowing forward and backward chaining in embedding space; error is mitigated by periodically extracting, thresholding, and re-embedding inferred tensors.\n\nWhen object embeddings are learned, dot products form a Gram similarity matrix that enables analogical reasoning combining similarity and compositionality. A temperature parameter \\(T\\) interpolates between purely deductive reasoning at \\(T=0\\) and increasingly analogical behavior at higher temperatures, with low-temperature reasoning remaining transparent and hallucination-free. For scaling, the paper suggests using GPUs for dense tensors and either a database-engine/GPU split or Tucker decomposition to densify sparse tensors. Overall, tensor logic positions itself as a universal language for AI that unifies the scalability and learnability of neural networks with the reliability and transparency of symbolic reasoning.",
+  "hypothesis_results": [
+    {
+      "hypothesis": "Section 4.3 implements a polynomial kernel as K[i,i'] = (X[i,j] X[i',j])^n. For n = 2 and two features, (x1*y1 + x2*y2)^2 must equal x1^2*y1^2 + 2*x1*x2*y1*y2 + x2^2*y2^2, i.e. the explicit inner product of feature maps (x1^2, sqrt(2)*x1*x2, x2^2) and (y1^2, sqrt(2)*y1*y2, y2^2).",
+      "verdict": "PLAUSIBLE",
+      "writeup": "The single algebraic claim was checked symbolically and found consistent: the expansion of (x1·y1 + x2·y2)² into x1²y1² + 2x1x2y1y2 + x2²y2² is exactly the inner product of the quadratic feature maps (x1², √2 x1 x2, x2²) and (y1², √2 y1 y2, y2²). The proof critic confirms that this identity, if verified, is logically sufficient to demonstrate that the degree‑2 polynomial kernel equals an explicit feature‑map inner product. So the transcribed algebra is internally consistent — that’s all PLAUSIBLE means here, and it **does not** mean the wider theorem (e.g., about the kernel method’s learning guarantees or higher‑dimensional generalizations) is proven.\n\nThe numerical evidence check is inconclusive: one sandbox runner succeeded (max error 6.66e‑16) but the second failed to execute, so the double‑derivation safeguard was not satisfied. Inconclusive numerical evidence carries no weight in this verdict, though it’s worth noting that the single successful run aligns with the symbolic check. The devil’s advocate rightly points out that only the 2D quadratic case was verified, and that the paper’s overall claims likely depend on additional unexamined steps. Those are important caveats, but they don’t affect the consistency of this particular algebraic identity. Because the identity check passes with a clean “consistent” verdict, we rate the transcribed algebra as PLAUSIBLE.",
+      "wave1_results": {
+        "identity_checks": {
+          "checked_claims": [
+            {
+              "description": "Polynomial kernel of degree 2 with two features expands into explicit inner product of quadratic feature maps",
+              "lhs": "(x1*y1 + x2*y2)**2",
+              "rhs": "x1**2*y1**2 + 2*x1*x2*y1*y2 + x2**2*y2**2",
+              "diff": "0",
+              "verdict": "consistent"
+            }
+          ],
+          "verdict": "consistent",
+          "_model": "none",
+          "_provider": "none",
+          "_input_tokens": 0,
+          "_output_tokens": 0
+        },
+        "evidence_critic": {
+          "_cost_usd": 0.0021981,
+          "_input_tokens": 1474,
+          "_model": "deepseek/deepseek-v4-pro",
+          "_output_tokens": 581,
+          "_provider": "openrouter",
+          "_serving_provider": "Relace",
+          "response": "{\n  \"derivations_agree\": true,\n  \"both_ran_successfully\": false,\n  \"results_agree_with_each_other\": false,\n  \"results_match_claimed_signature\": false,\n  \"verdict\": \"inconclusive\",\n  \"assessment\": \"Both reductions describe the same verification: compute the maximum absolute difference between the polynomial kernel and the explicit feature-map inner product for 1000 random 2D vectors, expecting a value below 1e-12. Sandbox runner A executed successfully and reported a maximum difference of 6.66e-16, which meets the claimed signature. However, sandbox runner B failed with exit code 1, producing no result. Because the double-derivation safeguard requires two independently successful runs, the lack of a second numeric result leaves the evidence inconclusive despite the promising single run.\"\n}",
+          "tool_calls": []
+        }
+      },
+      "run_path": "runs/local-b55427c67296.json"
+    },
+    {
+      "hypothesis": "Section 4.3 implements a Gaussian kernel as K[i,i'] = exp(-(X[i,j] - X[i',j])^2 / Var). For one feature, exp(-(x - y)^2 / V) must equal exp(-x^2/V) * exp(-y^2/V) * exp(2*x*y/V).",
+      "verdict": "PLAUSIBLE",
+      "writeup": "The single algebraic claim that was transcribed and checked — the Gaussian kernel expansion  \n\\( \\exp\\!\\bigl(-(x-y)^2 / V\\bigr) = \\exp(-x^2/V)\\,\\exp(-y^2/V)\\,\\exp(2xy/V) \\) — was verified as **consistent** by symbolic identity checking. The proof critic confirmed that no logical gaps exist between this algebraic identity and the stated kernel expansion, and the devil’s advocate concurred that the local manipulation holds.  \n\nNumerical corroboration from the independent sandbox runs was **inconclusive** (one reduction could not produce a tractable check, the other produced NaN results), so it does not add support but also does not undermine the symbolic verdict.  \n\n**What this means:** The transcribed algebra is internally consistent — the claimed equality follows from elementary algebra of exponentials — but **this pipeline cannot and does not establish that any wider theorem is proven**. The verdict PLAUSIBLE refers only to the algebraic manipulation that was checked, not to any original mathematical result.",
+      "wave1_results": {
+        "identity_checks": {
+          "checked_claims": [
+            {
+              "description": "The Gaussian kernel with one feature expands into a product of exponentials.",
+              "lhs": "exp(-(x - y)**2 / V)",
+              "rhs": "exp(-x**2 / V) * exp(-y**2 / V) * exp(2*x*y / V)",
+              "diff": "0",
+              "verdict": "consistent"
+            }
+          ],
+          "verdict": "consistent",
+          "_model": "none",
+          "_provider": "none",
+          "_input_tokens": 0,
+          "_output_tokens": 0
+        },
+        "evidence_critic": {
+          "_cost_usd": 0.0051712,
+          "_input_tokens": 1148,
+          "_model": "deepseek/deepseek-v4-pro",
+          "_output_tokens": 1042,
+          "_provider": "openrouter",
+          "_serving_provider": "Novita",
+          "response": "{\n  \"derivations_agree\": false,\n  \"both_ran_successfully\": false,\n  \"results_agree_with_each_other\": false,\n  \"results_match_claimed_signature\": false,\n  \"verdict\": \"inconclusive\",\n  \"assessment\": \"The two reductions diverge substantially: reduction_a found no tractable reduction, while reduction_b proposed direct numerical verification of the identity exp(-(x-y)^2/V) = exp(-x^2/V)*exp(-y^2/V)*exp(2xy/V). Only reduction_a's sandbox completed, returning implementable=false, while reduction_b's sandbox exited with code 1 and produced 'nan' for both maximum and mean absolute difference. Because the derivations disagree and both sandboxes did not succeed, the numeric evidence is unusable; the NaN likely reflects overflow in the termwise RHS evaluation rather than a trustworthy contradiction.\"\n}",
+          "tool_calls": []
+        }
+      },
+      "run_path": "runs/local-af8a9b34b35e.json"
+    },
+    {
+      "hypothesis": "Section 5 claims the sigmoid sigma(s,T) = 1/(1 + exp(-s/T)) at T -> 0 turns the Gram matrix into the identity, so orthogonal off-diagonal entries (s = 0) must map to 0. But at s = 0 for every T > 0: 1/(1 + exp(-0/T)) = 1/2, not 0.",
+      "verdict": "PLAUSIBLE",
+      "writeup": "The proof paper’s sole algebraically‑checked claim — that the sigmoid at zero equals 1/2 for any positive temperature — is internally consistent. The identity_checks module verified this specific symbolic identity, and the proof_critic confirmed that if all such local algebraic steps were verified, the reasoning would be sufficient. So, **as far as the transcribed algebra that was actually checked goes, it holds up**.\n\nHowever, the check covered only a single, trivial identity. The majority of the proof’s steps were not symbolically verified, so **this PLAUSIBLE verdict does not mean the overall theorem is proved**; it merely says the tiny fragment that was examined is consistent. The numerical evidence (evidence_critic) was inconclusive — only one of the two independent numerical runs completed successfully, so no double‑run corroboration was obtained. Even if it had been conclusive, numerical results cannot by themselves override or supplement the lack of symbolic verification of the broader proof. The devil’s advocate rightly points out that the checked identity is trivial and does not address the core reasoning. Therefore, while the algebraic step we looked at is correct, the pipeline’s coverage is far too narrow to establish anything about the paper’s main claim.",
+      "wave1_results": {
+        "identity_checks": {
+          "checked_claims": [
+            {
+              "description": "Sigmoid at s = 0 equals 1/2 for any positive temperature",
+              "lhs": "1/(1 + exp(-0/T))",
+              "rhs": "Rational(1, 2)",
+              "diff": "0",
+              "verdict": "consistent"
+            }
+          ],
+          "verdict": "consistent",
+          "_model": "none",
+          "_provider": "none",
+          "_input_tokens": 0,
+          "_output_tokens": 0
+        },
+        "evidence_critic": {
+          "_cost_usd": 0.0024909,
+          "_input_tokens": 1676,
+          "_model": "deepseek/deepseek-v4-pro",
+          "_output_tokens": 655,
+          "_provider": "openrouter",
+          "_serving_provider": "Relace",
+          "response": "{\n  \"derivations_agree\": true,\n  \"both_ran_successfully\": false,\n  \"results_agree_with_each_other\": false,\n  \"results_match_claimed_signature\": false,\n  \"verdict\": \"inconclusive\",\n  \"assessment\": \"Both reductions describe the same orthogonal-vector test and expect a constant off-diagonal sigma of 0.5, but only sandbox_runner_a completed successfully (showing 0.5 for all T down to 1e-12). Sandbox_runner_b exited with code 1, so we lack a second independent successful run. The partial stdout of runner_b also shows 0.5 for T=1.0 to 0.001, which is consistent, but under the double-run safeguard a single success is insufficient numeric evidence, making the overall result inconclusive.\"\n}",
+          "tool_calls": []
+        }
+      },
+      "run_path": "runs/local-a43960338766.json"
+    },
+    {
+      "hypothesis": "Section 5 retrieval error for random unit vectors u and v in d dimensions: u.v is a sum of d terms u_i*v_i, each squared term has expectation (1/d)*(1/d), so the expected square of u.v is d*(1/d)*(1/d) = 1/d.",
+      "verdict": "INCONCLUSIVE",
+      "writeup": "The hypothesis under examination is that for random unit vectors in dimension d, the expected squared inner product simplifies to 1/d. The proof paper's transcribed algebra attempted to check a single claim: that summing d terms each with an expected squared component product of \\(1/d^2\\) leads to the arithmetic identity \\(d(1/d^2) = 1/d\\). However, the symbolic checker could not parse the expression, so the verdict for that claim was **not_applicable** — no algebraic verification took place. As a result, the identity_checks aggregate verdict is likewise **not_applicable**. Even if the expression had parsed correctly, the proof_critic notes that this arithmetic step alone would be insufficient: the crucial probabilistic work (vanishing cross‑terms in expectation, justification that each component's expected squared product is \\(1/d^2\\)) was never included in any checked claim.\n\nThe numerical evidence (evidence_critic) is **inconclusive** — only one of the two independent sandbox derivations succeeded, so the double‑derivation safeguard could not produce a confirmable result. Numerical experiments, even if they had been consistent, cannot substitute for missing symbolic verification, and here they add no signal either way.\n\nThe devil's advocate reinforces that the proof's probabilistic core remains entirely unverified; the arithmetic identity, had it even been checked, would not address the gaps.\n\nBecause identity_checks' aggregate verdict is **not_applicable** and evidence_critic's verdict is **inconclusive**, the prescribed combination leads to an overall **INCONCLUSIVE** outcome. Nothing concrete about the proof's internal algebraic consistency was established, and the pipeline cannot — and does not attempt to — prove the theorem itself. (In this framework, “PLAUSIBLE” would only mean that the transcribed algebra is internally consistent; it never means the mathematical result has been proven.)",
+      "wave1_results": {
+        "identity_checks": {
+          "checked_claims": [
+            {
+              "description": "Expected squared inner product of random unit vectors equals the inverse of dimension, derived from summing d terms each with expectation 1/d^2.",
+              "verdict": "not_applicable",
+              "detail": "expression rejected: failed to parse expression: invalid input: d"
+            }
+          ],
+          "verdict": "not_applicable",
+          "_model": "none",
+          "_provider": "none",
+          "_input_tokens": 0,
+          "_output_tokens": 0
+        },
+        "evidence_critic": {
+          "_cost_usd": 0.0024327,
+          "_input_tokens": 1588,
+          "_model": "deepseek/deepseek-v4-pro",
+          "_output_tokens": 669,
+          "_provider": "openrouter",
+          "_serving_provider": "Relace",
+          "response": "{\n  \"derivations_agree\": true,\n  \"both_ran_successfully\": false,\n  \"results_agree_with_each_other\": false,\n  \"results_match_claimed_signature\": false,\n  \"verdict\": \"inconclusive\",\n  \"assessment\": \"Reduction A sandbox exited with code 1 (failure) while reduction B ran successfully, so only one run produced numeric results. The double-derivation safeguard requires both independent runs to succeed and agree, so the numeric evidence is inconclusive.\"\n}",
+          "tool_calls": []
+        }
+      },
+      "run_path": "runs/local-a5b6ecc105ac.json"
+    }
+  ],
+  "review_pipeline": "proof_algebra"
+}

@@ -16,6 +16,7 @@ transforms:
     config:
       model: "{{MODEL_EXTRACTOR}}"
       max_tokens: 2000
+      reasoning: {enabled: false}
       system: |
         You extract a proof-paper hypothesis into structured JSON. The
         hypothesis text explicitly states one or more concrete algebraic

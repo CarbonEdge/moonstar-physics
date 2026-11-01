@@ -32,12 +32,7 @@ def _load_reviews() -> list[ReviewData]:
 
 
 def _copy_assets(review: ReviewData) -> None:
-    docs_papers = _DOCS_DIR / "papers"
-    docs_papers.mkdir(parents=True, exist_ok=True)
-    src_pdf = _ROOT_DIR / review.pdf_path
-    if src_pdf.exists():
-        shutil.copyfile(src_pdf, docs_papers / f"{review.slug}.pdf")
-
+    # Source PDFs are deliberately NOT copied into docs/ (never publish them).
     runs_src = _REVIEWS_DIR / review.slug / "runs"
     if runs_src.is_dir():
         runs_dst = _DOCS_DIR / "reviews" / review.slug / "runs"

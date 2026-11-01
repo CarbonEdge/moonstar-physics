@@ -8,3 +8,10 @@ __pycache__/
 # raw campaign / run output: summaries are committed, raw JSON is not (roadmap decision D5)
 constructs/_bench/**/*.json
 constructs/*/runs/
+
+# Source papers are third-party/copyrighted: never commit or publish them.
+# Keep local copies in papers/pdfs/ (only the .gitkeep is tracked).
+/*.pdf
+papers/pdfs/*
+!papers/pdfs/.gitkeep
+docs/papers/*.pdf

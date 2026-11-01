@@ -1,0 +1,21 @@
+{
+  "submission_title": "AI-Assisted Hypothesis Verification of On a Conditional Ergodic Framework for the Base-16 Normality of BBP-Type Constants: A Moonstar Physics Review",
+  "abstract": "An AI-assisted hypothesis-verification review of On a Conditional Ergodic Framework for the Base-16 Normality of BBP-Type Constants by Yusuf Kaka and Gemini, testing 4 curated claims via the Moonstar proof-algebra pipeline (hand-transcribed algebraic sub-claims verified symbolically via sympy, cross-examined by an LLM proof critic and devil's advocate). Verdicts: 4 plausible.",
+  "authors": [
+    {
+      "name": "Melvin Chotu",
+      "orcid": "0009-0007-1617-4856"
+    }
+  ],
+  "keywords": [
+    "physics",
+    "AI-assisted review",
+    "hypothesis testing",
+    "Moonstar"
+  ],
+  "references": [
+    "Yusuf Kaka and Gemini (n.d.). On a Conditional Ergodic Framework for the Base-16 Normality of BBP-Type Constants."
+  ],
+  "license_note": "ScienceOpen applies CC BY 4.0 and a CrossRef DOI automatically upon acceptance — no action needed here.",
+  "pdf_path": "reviews/bbp-conditional-ergodic/review.pdf"
+}

@@ -21,8 +21,7 @@ def render_review_markdown(review: ReviewData, models: dict[str, str]) -> str:
     lines.append(f"**Authors:** {', '.join(review.authors)}  ")
     if review.draft_date:
         lines.append(f"**Draft date:** {review.draft_date}  ")
-    pdf_href = f"{_ROOT_RELATIVE_PREFIX}{review.pdf_path}"
-    lines.append(f"**PDF:** [{review.pdf_path}]({pdf_href})  ")
+    # Source PDFs are never published (copyright): link the original source only.
     if review.source_url:
         lines.append(f"**Source:** [{review.source_url}]({review.source_url})  ")
     lines.append("")

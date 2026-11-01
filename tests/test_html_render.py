@@ -50,9 +50,9 @@ def test_render_review_html_includes_title_and_verdict():
     assert "CONSISTENT" in html
 
 
-def test_render_review_html_pdf_href_points_into_docs_papers():
+def test_render_review_html_never_links_source_pdf():
     html = render_review_html(_review(), _env(), _MODELS)
-    assert 'href="../papers/geometric-unity.pdf"' in html
+    assert "geometric-unity.pdf" not in html
 
 
 def test_render_review_html_run_href_points_into_slug_runs_dir():

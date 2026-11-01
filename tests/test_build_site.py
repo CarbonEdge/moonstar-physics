@@ -46,7 +46,7 @@ def test_load_reviews_returns_empty_list_when_no_reviews(tmp_path, monkeypatch):
     assert script._load_reviews() == []
 
 
-def test_copy_assets_copies_pdf_and_run_files(tmp_path, monkeypatch):
+def test_copy_assets_copies_run_files_but_never_the_source_pdf(tmp_path, monkeypatch):
     (tmp_path / "papers" / "pdfs").mkdir(parents=True)
     (tmp_path / "papers" / "pdfs" / "paper-a.pdf").write_bytes(b"%PDF-fake")
     runs_dir = tmp_path / "reviews" / "paper-a" / "runs"
@@ -60,7 +60,7 @@ def test_copy_assets_copies_pdf_and_run_files(tmp_path, monkeypatch):
     review = ReviewData.from_dict(_sample_review_dict("paper-a"))
     script._copy_assets(review)
 
-    assert (tmp_path / "docs" / "papers" / "paper-a.pdf").exists()
+    assert not (tmp_path / "docs" / "papers" / "paper-a.pdf").exists()
     assert (tmp_path / "docs" / "reviews" / "paper-a" / "runs" / "session-1.json").exists()
 
 

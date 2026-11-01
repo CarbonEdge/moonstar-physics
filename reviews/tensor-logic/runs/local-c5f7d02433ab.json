@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "session_id": "local-c5f7d02433ab",
+  "error": "Extractor response is not valid JSON: Unterminated string starting at: line 2 column 20 (char 21)",
+  "artifacts": [
+    {
+      "transform_name": "Extractor",
+      "data": {
+        "_cost_usd": 0.0009413868,
+        "_input_tokens": 1092,
+        "_model": "deepseek/deepseek-v4-flash",
+        "_output_tokens": 2000,
+        "_provider": "openrouter",
+        "_serving_provider": "Relace",
+        "response": "{\n  \"proof_context\": \"For a polynomial kernel with n=2 and two features, the expansion of",
+        "tool_calls": []
+      }
+    }
+  ]
+}

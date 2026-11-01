@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "session_id": "local-7eec616506bb",
+  "error": "Extractor response is not valid JSON: Unterminated string starting at: line 2 column 20 (char 21)",
+  "artifacts": [
+    {
+      "transform_name": "Extractor",
+      "data": {
+        "_cost_usd": 0.0009413868,
+        "_input_tokens": 1092,
+        "_model": "deepseek/deepseek-v4-flash",
+        "_output_tokens": 2000,
+        "_provider": "openrouter",
+        "_serving_provider": "Relace",
+        "response": "{\n  \"proof_context\": \"For a polynomial kernel of degree n=2 with two features, the kernel expression (x1*y1 + x2*y2)^2 expands to the sum x1^2*y1^2 + 2*x1*x2*y1*y2 + x2^2*y2^2, which equals the inner product of feature maps (x1^2, sqrt(2)*x1*x2, x2^2) and (y1^2, sqrt(2)*y1*y2",
+        "tool_calls": []
+      }
+    }
+  ]
+}
