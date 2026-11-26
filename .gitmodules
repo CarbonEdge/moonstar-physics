@@ -1,0 +1,3 @@
+[submodule "analytic_3d_equilibria"]
+	path = analytic_3d_equilibria
+	url = https://github.com/landreman/analytic_3d_equilibria.git
