@@ -1,0 +1,18 @@
+title: "An algebraic quantization of gravity from the null cone"
+authors: ["Venkatesa Chandrasekaran"]
+draft_date: "2026-11-23"
+pdf: "An algebraic quantization of gravity from the null cone.pdf"
+source_url: "https://arxiv.org/abs/2611.34924"
+# Quantum-gravity theory paper: the conservation-law / textbook-QM checks of
+# physics_hypothesis.yaml are a scope mismatch, so only its hand-transcribed
+# algebraic sub-claims are checked.
+review_pipeline: proof_algebra
+numerical_evidence: false
+ai_curated: true
+hypotheses:
+  - "Equations (5.68)-(5.69) set q = 257/302 for the logarithmic correction to black hole entropy. With this value, the expression q/(2*(1 - q)) - 1/2 must equal exactly 106/45: (257/302)/(2*(1 - 257/302)) - 1/2 = 106/45."
+  - "Equation (5.67c) states that the logarithm of the trace has coefficient 106/45 in log(s_b), obtained from the curvature coefficient 53/45, the Gauss-Bonnet value 8*pi, the factor 1/(4*pi)^2, and log(s_b^(1/2)) = (1/2)*log(s_b). With one further factor of 8*pi in the prefactor, the coefficient of log(s_b) must satisfy: (53/(45*(4*pi)^2)) * (8*pi) * (8*pi) * (1/2) = 106/45."
+  - "Footnote 23, equation (5.61), starts from the relation q = x^2*(2 - q) and solves it as q = 2*x^2/(1 + x^2). Substituting this solution, the identity 2*x^2/(1 + x^2) = x^2*(2 - 2*x^2/(1 + x^2)) must hold."
+  - "Equation (5.61) further states that with q = 2*x^2/(1 + x^2), the expression q/(2*(1 - q)) simplifies to x^2/(1 - x^2). That is: (2*x^2/(1 + x^2)) / (2*(1 - 2*x^2/(1 + x^2))) = x^2/(1 - x^2)."
+  - "Equations (4.32)-(4.33) use the variance (Delta q_k)^2 = 1/(2*s*k) in the graviton pair amplitude, whose k-th term is 2*(Delta q_k)^4*exp(-2*i*k/s). Substituting the variance, the summand must satisfy: 2*(1/(2*s*k))^2*exp(-2*I*k/s) = exp(-2*I*k/s)/(2*s^2*k^2), so that the sum over k is Li2(exp(-2*i/s))/(2*s^2)."
+  - "Equation (4.34): with x = 1/s proportional to G_N, the k-th term of the pair amplitude is x^2*exp(-2*I*k*x)/(2*k^2). One sixth of its third derivative with respect to x, evaluated at x = 0, times x^3, must equal -I*x^3/k, producing the logarithmically divergent harmonic sum."

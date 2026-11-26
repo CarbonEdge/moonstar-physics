@@ -249,6 +249,7 @@ async def _publish(slug: str) -> int:
         summary=summary,
         hypothesis_results=hypothesis_results,
         review_pipeline=spec.review_pipeline,
+        ai_curated=spec.ai_curated,
     )
 
     models = json.loads(_MODELS_PATH.read_text(encoding="utf-8"))

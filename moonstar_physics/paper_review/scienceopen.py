@@ -94,8 +94,23 @@ _METHODOLOGY_TEMPLATES = {
 }
 
 
-def render_methodology(models: dict[str, str], review_pipeline: str = "qm_hypothesis") -> str:
+_AI_CURATED_NOTE = (
+    "The hypotheses, including their embedded equations, were selected and transcribed from the source "
+    "paper by an AI assistant. The paper summary and writeups are AI-generated and have not been reviewed "
+    "by a human before publication."
+)
+
+
+def render_methodology(
+    models: dict[str, str], review_pipeline: str = "qm_hypothesis", ai_curated: bool = False
+) -> str:
     template = _METHODOLOGY_TEMPLATES.get(review_pipeline, _QM_HYPOTHESIS_METHODOLOGY_TEMPLATE)
+    if ai_curated:
+        body, models_line = template.split("\n\n")
+        body = body[: body.index("Hypotheses")].replace(
+            " (equations transcribed from the paper by the human author)", ""
+        )
+        template = f"{body}{_AI_CURATED_NOTE}\n\n{models_line}"
     return template.format(
         extractor=models.get("MODEL_EXTRACTOR", "unknown"),
         critic=models.get("MODEL_CRITIC", "unknown"),

@@ -73,7 +73,7 @@ def render_review_html(review: ReviewData, env: Environment, models: dict[str, s
         hypotheses=hypotheses,
         abstract_html=_prose_to_html(render_abstract(review)),
         summary_html=_prose_to_html(review.summary),
-        methodology_html=_prose_to_html(render_methodology(models, review.review_pipeline)),
+        methodology_html=_prose_to_html(render_methodology(models, review.review_pipeline, review.ai_curated)),
         reference_html=_reference_html(format_citation(review)),
         source_url=review.source_url,
     )

@@ -37,6 +37,9 @@ class PaperSpec:
     # the automated numerical-evidence stage
     # (pipelines/proof_hypothesis_numerical.yaml).
     numerical_evidence: bool = False
+    # True when an AI chose and transcribed the hypotheses and no human has
+    # reviewed the output; changes the published methodology wording.
+    ai_curated: bool = False
 
 
 def _require_string(data: dict, key: str, path: Path) -> str:
@@ -108,4 +111,5 @@ def load_paper_spec(path: Path) -> PaperSpec:
             data, "review_pipeline", _VALID_REVIEW_PIPELINES, "qm_hypothesis", path
         ),
         numerical_evidence=_optional_bool(data, "numerical_evidence", False, path),
+        ai_curated=_optional_bool(data, "ai_curated", False, path),
     )

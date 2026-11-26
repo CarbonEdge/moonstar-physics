@@ -34,6 +34,7 @@ class ReviewData:
     # produced hypothesis_results, so rendering can describe it accurately.
     # Absent on review_data.json files published before this field existed.
     review_pipeline: str = "qm_hypothesis"
+    ai_curated: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -53,4 +54,5 @@ class ReviewData:
             summary=data["summary"],
             hypothesis_results=hypothesis_results,
             review_pipeline=data.get("review_pipeline", "qm_hypothesis"),
+            ai_curated=data.get("ai_curated", False),
         )
